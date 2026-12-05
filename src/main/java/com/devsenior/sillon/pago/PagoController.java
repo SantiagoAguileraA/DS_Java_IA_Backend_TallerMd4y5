@@ -11,8 +11,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.devsenior.sillon.seguridad.UsuarioPrincipal;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/pagos")
+@Tag(name = "7 Pagos")
 public class PagoController {
 
     private final PagoService pagoService;
@@ -24,11 +28,13 @@ public class PagoController {
     }
 
     @PostMapping("/suscripcion")
+    @SecurityRequirement(name = "bearerAuth")
     public PagoSesionResponse suscripcion(@AuthenticationPrincipal UsuarioPrincipal principal) {
         return pagoService.iniciar(TipoCompra.SUSCRIPCION_PRO, principal.getSalonId(), principal.getEmail());
     }
 
     @PostMapping("/creditos")
+    @SecurityRequirement(name = "bearerAuth")
     public PagoSesionResponse creditos(@AuthenticationPrincipal UsuarioPrincipal principal) {
         return pagoService.iniciar(TipoCompra.PAQUETE_CREDITOS, principal.getSalonId(), principal.getEmail());
     }

@@ -1,5 +1,7 @@
 package com.devsenior.sillon.salon;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +24,13 @@ public class SalonService {
         Salon salon = salonRepository.findById(salonId)
                 .orElseThrow(() -> new NoEncontradoException("No se encontró el salón"));
         return salonMapper.toResponse(salon);
+    }
+
+    @Transactional(readOnly = true)
+    public List<SalonResponse> listarTodos() {
+        return salonRepository.findAllByOrderByIdAsc().stream()
+                .map(salonMapper::toResponse)
+                .toList();
     }
 
     @Transactional

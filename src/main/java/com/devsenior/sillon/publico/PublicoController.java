@@ -16,10 +16,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.devsenior.sillon.cita.CitaRequest;
 import com.devsenior.sillon.cita.CitaResponse;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/publico/salones")
+@Tag(name = "0 Público")
 public class PublicoController {
 
     private final PublicoService publicoService;

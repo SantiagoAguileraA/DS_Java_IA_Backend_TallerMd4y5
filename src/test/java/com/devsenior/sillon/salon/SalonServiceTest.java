@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -55,6 +56,22 @@ class SalonServiceTest {
                 () -> salonService.obtener(99L));
 
         assertEquals(404, ex.getCodigo());
+    }
+
+    @Test
+    void listaTodosLosSalonesParaAdministracion() {
+        Salon barberia = salon();
+        Salon spa = new Salon("Spa", "spa", "Medellín", "Calle 2", "3007654321",
+                Plan.PRO, 500, ConfiguracionSalon.porDefecto(),
+                LocalDateTime.of(2026, 10, 21, 9, 0));
+        when(salonRepository.findAllByOrderByIdAsc()).thenReturn(List.of(barberia, spa));
+
+        List<SalonResponse> respuesta = salonService.listarTodos();
+
+        assertEquals(2, respuesta.size());
+        assertEquals("Barbería", respuesta.get(0).nombre());
+        assertEquals("Spa", respuesta.get(1).nombre());
+        assertEquals(Plan.PRO, respuesta.get(1).plan());
     }
 
     @Test

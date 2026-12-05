@@ -1,5 +1,6 @@
 package com.devsenior.sillon.salon;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,6 +9,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface SalonRepository extends JpaRepository<Salon, Long> {
+
+    List<Salon> findAllByOrderByIdAsc();
 
     Optional<Salon> findBySlug(String slug);
 
