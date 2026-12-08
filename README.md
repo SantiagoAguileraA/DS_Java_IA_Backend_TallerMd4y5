@@ -97,7 +97,14 @@ La suite cubre seguridad, aislamiento por salón, agenda y reglas de horario, ca
 
 ## Producción
 
-El despliegue en Render con Supabase se completa en la Fase 12. La URL pública se agregará en esta sección cuando el servicio esté desplegado.
+El backend está desplegado en Render con PostgreSQL en Supabase:
+
+- URL pública: `https://sillon-api-zv9v.onrender.com`
+- Swagger UI: `https://sillon-api-zv9v.onrender.com/swagger-ui.html`
+- OpenAPI JSON: `https://sillon-api-zv9v.onrender.com/v3/api-docs`
+- Webhook de Stripe: `https://sillon-api-zv9v.onrender.com/api/pagos/webhook`
+
+La instancia gratuita se suspende por inactividad; la primera petición puede tardar hasta un minuto en responder.
 
 ## Estructura
 
